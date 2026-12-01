@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creator programme</title>
+<style>
+/* Example data for a made-up brand. Replace SHARE, the tier table, targets and asks. */
+:root{--bg:#f5f6f7;--panel:#fff;--ink:#1c1b19;--soft:#68635b;--line:#e1e3e6;--accent:#b8452f;--good:#2f7d6d}
+@media (prefers-color-scheme:dark){:root{--bg:#151412;--panel:#1f1d1a;--ink:#f1ede6;--soft:#b0a89b;--line:#35302a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+section{padding:32px 16px;border-bottom:1px solid var(--line)}
+.w{max-width:1100px;margin:0 auto}
+h1{font-size:32px;margin:0 0 6px}h2{font-size:24px;margin:0 0 10px}h3,.sh{font-size:17px;margin:0 0 6px}
+.sub{color:var(--soft);max-width:65ch;margin:0}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px;counter-reset:s}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.step::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;margin-bottom:6px}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
+.board{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.tree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.tree div{border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.root{text-align:center;font-weight:700;border:2px solid var(--ink);border-radius:10px;padding:8px}
+.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.loop div{border:2px solid var(--ink);border-radius:10px;padding:10px;font-size:14px;text-align:center;position:relative}
+.loop div:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:40%;color:var(--accent);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}th{color:var(--soft)}
+.row{display:grid;grid-template-columns:minmax(7em,10em) minmax(0,1fr) 4em;gap:10px;align-items:center;padding:5px 0}
+.track{height:20px;background:var(--line);border-radius:5px;overflow:hidden}
+.fill{height:100%;background:var(--good)}.fill.bad{background:var(--accent)}
+.num{text-align:right;font-weight:700}
+.goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.goal{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.goal b{display:block;font-size:26px;color:var(--accent)}
+.note{font-size:13px;color:var(--soft)}
+@media(max-width:800px){.strip,.goals{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.loop{grid-template-columns:1fr 1fr}.loop div::after{display:none}}
+@media(max-width:520px){.strip,.goals,.tree{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<section><div class="w">
+  <h1>Example brand: creator programme</h1>
+  <p class="sub">A steady weekly supply of creator videos: 18 paid videos a month plus an affiliate group paid on sales.</p>
+  <div class="strip">
+    <div class="step"><h2 class="sh">Three ways in</h2>Paid creators, affiliates, ambassadors</div>
+    <div class="step"><h2 class="sh">Two tiers</h2>Best sellers move up to VIP</div>
+    <div class="step"><h2 class="sh">One group</h2>Share the week's winners; everyone remakes them</div>
+    <div class="step"><h2 class="sh">Use it everywhere</h2>Ads, product page, messaging campaigns</div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <h2>Recruit through three separate doors</h2>
+  <div class="two">
+    <div class="board"><div class="root">Creator recruitment</div>
+      <div class="tree"><div><b>Paid creators</b><br>talking video + 90-day ad rights</div><div><b>Affiliates</b><br>own link and code, paid on sales</div><div><b>Ambassadors</b><br>apply on the site, free kit</div></div></div>
+    <div><p>Keep the three apart at the start: different offers, different briefs. They join in one group in step 3.</p></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <h2>Everyone starts standard; the best move up to VIP</h2>
+  <table>
+    <tr><th></th><th>Standard</th><th>VIP (top 10 a month)</th></tr>
+    <tr><td>Commission</td><td>10%</td><td>15% (10% on Buy 1 Get 1)</td></tr>
+    <tr><td>Product</td><td>Free starter kit</td><td>New launches first</td></tr>
+    <tr><td>Paid work</td><td>None</td><td>First pick of paid briefs</td></tr>
+  </table>
+  <p class="note">Rates checked against what each offer leaves per order. Buy 1 Get 1 leaves the least, so its rate is capped.</p>
+</div></section>
+
+<section><div class="w">
+  <h2>One group, every Monday</h2>
+  <div class="loop"><div>Share the 3 winning videos</div><div>Creators remake them</div><div>We test the new videos in ads</div><div>Pick this week's winners</div></div>
+</div></section>
+
+<section><div class="w">
+  <h2>Share of each brand's ads run through creators</h2>
+  <div id="share"></div>
+  <p class="note">Meta Ad Library scan, [date]. Counts cover the ads that loaded. Affiliate posts are mostly organic, so this understates creator use.</p>
+</div></section>
+
+<section><div class="w">
+  <h2>Targets</h2>
+  <div class="goals">
+    <div class="goal"><b>[date]</b>creator page and affiliate links live, 2 weeks before the next launch</div>
+    <div class="goal"><b>50 → 300</b>affiliates and ambassadors over three months</div>
+    <div class="goal"><b>10</b>VIP creators each month</div>
+  </div>
+  <h3 style="margin-top:20px">To agree with the brand</h3>
+  <ul><li>Commission per offer</li><li>Payout platform</li><li>Starter kit and free kits a month</li><li>Who runs the group day to day</li><li>Who signs paid creators</li></ul>
+</div></section>
+<script>
+const SHARE=[["Competitor A",70],["Competitor B",45],["Competitor C",35],["Competitor D",28],["Competitor E",20],["Example brand",1]];
+document.getElementById('share').innerHTML=SHARE.map(s=>{const me=s[0]==="Example brand";return `<div class="row"><span>${s[0]}</span><div class="track"><div class="fill${me?' bad':''}" style="width:${Math.max(s[1],1)}%"></div></div><span class="num">${me?'1 ad':s[1]+'%'}</span></div>`}).join('');
+</script>
+</body>
+</html>
