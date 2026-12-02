@@ -5,21 +5,21 @@ description: Design a creator programme for a D2C brand that gives a steady week
 
 # Creator programme builder
 
-At real spend, a winning ad tires in two to three weeks. Paid creator deals alone rarely keep up, and a brand that briefs creators one by one runs out of time before it runs out of budget. A programme fixes the supply side: many creators, recruited through different doors, paid in ways the margin can carry, all learning from the same weekly winners.
+At real spend, a winning ad often tires within a few weeks (measure your own ad life; it varies by spend and audience size). Paid creator deals alone rarely keep up, and a brand that briefs creators one by one runs out of time before it runs out of budget. A programme fixes the supply side: many creators, recruited through different doors, paid in ways the margin can carry, all learning from the same weekly winners.
 
-This skill produces a plan page and the numbers behind it. It does not find individual creators; use `ugc-creator-shortlist` for that.
+This skill produces a plan page and the numbers behind it. It does not find individual creators; use [`ugc-creator-shortlist`](https://github.com/vishant-art/ugc-creator-shortlist) for that.
 
 ## When to use
 
-- A growth plan needs more new ads a week than the team can brief (pair with `revenue-target-growth-plan`).
+- A growth plan needs more new ads a week than the team can brief (pair with [`revenue-target-growth-plan`](https://github.com/vishant-art/revenue-target-growth-plan)).
 - A brand has one or two creator ads live and competitors run most of theirs through creators.
 - A founder asks about affiliates, ambassadors or "creator armies" seen on social media.
 
 ## Inputs you need
 
 - How many creator winners you want live at once, how long a creator ad lasts at your spend, and the share of creator videos that become winners (from your own history; if none, use 1 in 4 or 1 in 5 and say so).
-- What each order leaves before ads, per offer (from `offer-break-even-per-order`). Commission comes out of this.
-- The brand's store platform and payout options (for example Shopify Collabs, or an affiliate platform common in your market; in India, Wishlink and HYPD are used by beauty brands).
+- What each order leaves before ads, per offer (from [`offer-break-even-per-order`](https://github.com/vishant-art/offer-break-even-per-order)). Commission comes out of this.
+- The brand's store platform and payout options (for example Shopify Collabs, or an affiliate platform common in your market; in India, for example, Wishlink or HYPD).
 - A creator-ad scan of 5-10 competitors from the Meta Ad Library: total ads loaded, partnership ads, number of different creators.
 - Who at the brand can sign creators, send product and run a group chat.
 
@@ -92,7 +92,7 @@ Three dated targets: the date the creator page and affiliate links go live (befo
 Example brand (made up): a skincare brand with 1 creator ad live, wanting 3 creator winners at all times.
 - Volume: 21-day life, 1 in 4 hit rate = 18 paid creator videos a month. Brief month one's 18 this week.
 - Competitor scan of 6 brands: creator share from 20% to 70% of live ads; the brand is at 1 ad.
-- Tiers: Standard 10% on single units and packs, VIP 15%. Buy 1 Get 1 leaves 329 per order; at 20% the brand would keep 149, under its 150 minimum, so VIP stays at 10% on that offer to keep a buffer.
+- Tiers: Standard 10% on single units and packs, VIP 15%. Buy 1 Get 1 leaves 329 per order; at 15% the brand keeps 194, at 20% only 149, under its 150 minimum (the script's Max % for that offer is 19.9%). The brand caps Buy 1 Get 1 at 10% for VIP too (keeps 239), because it is the thinnest offer.
 - Loop: Monday winners shared in one group run by the agency.
 - Targets: creator page live 2 weeks before the next launch; 50 affiliates in month one, 150 by month two, 300 by month three; 10 VIP each month.
 

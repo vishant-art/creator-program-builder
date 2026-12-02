@@ -24,6 +24,8 @@ import sys
 
 
 def volume(a):
+    if a.ad_life_days <= 0 or not (0 < a.hit_rate <= 1) or a.videos_per_creator <= 0:
+        sys.exit("--ad-life-days and --videos-per-creator must be above 0; --hit-rate between 0 and 1 (0.25 = 1 in 4).")
     per_month = a.winners * (30 / a.ad_life_days)
     videos = per_month / a.hit_rate
     creators = videos / a.videos_per_creator
@@ -35,7 +37,10 @@ def volume(a):
 
 
 def commission(a):
-    rates = [float(r) for r in a.rates.split(",")]
+    try:
+        rates = [float(r) for r in a.rates.split(",")]
+    except ValueError:
+        sys.exit(f"Bad --rates '{a.rates}'. Use numbers separated by commas, e.g. 10,15,20.")
     offers = []
     for o in a.offer:
         try:
@@ -43,6 +48,8 @@ def commission(a):
             price, left = (float(x) for x in rest.split(","))
         except ValueError:
             sys.exit(f"Bad --offer '{o}'. Use \"label=price,left\".")
+        if price <= 0:
+            sys.exit(f"Bad --offer '{o}': price must be above 0.")
         offers.append((label.strip(), price, left))
     w = max(len(o[0]) for o in offers) + 2
     head = f"{'Offer':<{w}}{'Price':>8}{'Left':>8}" + "".join(f"{'@' + format(r, 'g') + '%':>12}" for r in rates) + f"{'Max %':>8}"
@@ -54,8 +61,9 @@ def commission(a):
             keep = left - price * r / 100
             mark = "!" if keep < a.min_keep else " "
             cells += f"{keep:>11,.0f}{mark}"
-        max_pct = max(0.0, (left - a.min_keep) / price * 100)
-        print(f"{label:<{w}}{price:>8,.0f}{left:>8,.0f}{cells}{max_pct:>7.0f}%")
+        # Round down so the printed maximum never fails the minimum.
+        max_pct = max(0.0, math.floor((left - a.min_keep) / price * 1000) / 10)
+        print(f"{label:<{w}}{price:>8,.0f}{left:>8,.0f}{cells}{max_pct:>7.1f}%")
     print(f"\nCells show what the brand keeps per affiliate order after commission. '!' = under the {a.min_keep:,.0f} minimum.")
     print("Max % = highest commission that still keeps the minimum. Set tiers per offer, not one rate for all.")
 
